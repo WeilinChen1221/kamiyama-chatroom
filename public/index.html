@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d6e6e1">
+  <title>神山高校チャットルーム</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="/fonts/DotGothic16-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main class="window" aria-label="神山高校チャットルーム">
+    <nav aria-label="チャットメニュー">
+      <a href="#home">ＨＰ</a><a href="#leave">退室</a><a href="#settings">設定</a><a id="mobile-link" href="?mobile=1">モバイル</a><a href="#notices">入室通知</a><a href="#admin">管理</a><a href="#about" lang="en">About</a>
+    </nav>
+    <section class="upper" aria-label="発言フォーム">
+      <form id="composer">
+        <div class="field"><label for="name">名前:</label><input id="name" maxlength="32" placeholder="名前を入れて下さい" autocomplete="nickname"></div>
+        <div class="field"><label for="speech">発言:</label><input id="speech" maxlength="500" autocomplete="off"></div>
+        <div class="indented">
+          <div class="actions">
+            <button type="submit" id="send">発言・リロード</button>
+            <button type="button" id="reset">リセット</button>
+            <button type="button" id="restore">戻す</button>
+            <label class="check"><input type="checkbox" id="keep">文字設定を保持</label>
+          </div>
+          <div class="type-controls">
+            <label>文字サイズ <span class="select"><select id="size"><option value="small">小</option><option value="medium" selected>中</option><option value="large">大</option></select></span></label>
+            <label>文字装飾 <span class="select"><select id="style"><option value="normal">通常</option><option value="bold">太字</option><option value="italic">斜体</option><option value="underline">下線</option></select></span></label>
+          </div>
+        </div>
+      </form>
+      <div class="room-controls">
+        <label><span lang="en">COLOR</span> <span class="select"><select id="color"><option value="navy">紺</option><option value="orange">橙</option><option value="green">緑</option><option value="pink">桃</option><option value="ink">黒</option><option value="purple">紫</option></select></span></label>
+        <label><span lang="en">LOG</span> <span class="select"><select id="limit"><option value="5">5行</option><option value="10" selected>10行</option><option value="20">20行</option><option value="50">50行</option></select></span></label>
+        <label><span lang="en">RELORD</span> <span class="select"><select id="interval"><option value="10">10秒</option><option value="30" selected>30秒</option><option value="60">60秒</option><option value="0">手動</option></select></span></label>
+      </div>
+      <p id="feedback" role="status"></p>
+    </section>
+    <section class="transcript" tabindex="0" aria-label="発言ログ">
+      <p id="presence">入室：…人　閲覧：…人</p>
+      <ol id="messages" aria-label="新しい発言順"></ol>
+    </section>
+    <noscript>チャットを使うには JavaScript を有効にして下さい。</noscript>
+  </main>
+  <dialog id="panel" aria-labelledby="panel-title">
+    <header><h1 id="panel-title"></h1><button type="button" id="close" aria-label="閉じる">×</button></header>
+    <div id="panel-content">
+      <section data-page="home">
+        <p id="home-count"></p>
+        <form id="entry-form"><label>名前 <input id="entry-name" placeholder="名前を入れて下さい" maxlength="32" required></label>
+          <div class="dialog-buttons"><button id="enter">入室する</button><button id="watch" type="button">閲覧する</button></div>
+        </form>
+      </section>
+      <section data-page="leave"><p>チャットルームから退室しますか？</p><div class="dialog-buttons"><button id="leave">退室する</button><button data-close>戻る</button></div></section>
+      <section data-page="settings">
+        <form id="settings-form"><label>ログの表示行数 <span class="select"><select id="settings-limit"></select></span></label>
+          <label>自動更新の間隔 <span class="select"><select id="settings-interval"></select></span></label>
+          <div class="dialog-buttons"><button>設定を保存</button></div>
+        </form>
+      </section>
+      <section data-page="notices">
+        <p>入室・退室のお知らせを発言ログに表示します。</p>
+        <label class="check"><input id="notices" type="checkbox" checked>お知らせを表示</label>
+        <div class="dialog-buttons"><button data-close>閉じる</button></div>
+      </section>
+      <section data-page="admin">
+        <form id="admin-form"><label>管理用パスワード <input type="password" id="admin-key" autocomplete="current-password" required></label>
+          <div class="dialog-buttons"><button>ログを開く</button></div></form>
+        <div id="moderation" hidden><ul id="admin-log"></ul><button id="older" type="button">前の20件</button></div>
+      </section>
+      <section data-page="about">
+        <p>神山高校チャットルーム</p><p>「氷菓」第八話の画面をもとに再現したチャットです。発言は新しい順に並びます。</p>
+        <p>名前と発言を入力して「発言・リロード」を押すと参加できます。発言が空のときはログを更新します。</p>
+        <div class="dialog-buttons"><button data-close>閉じる</button></div>
+      </section>
+      <p id="panel-status" role="status"></p>
+    </div>
+  </dialog>
+</body>
+</html>
